@@ -154,7 +154,7 @@ function tokenURI(uint _tokenId) public view override returns (string memory) {
           '{"name": "Land, Sea, and Sky #: ',
           Strings.toString(_tokenId),
           '", "description": "Land, Sea, and Sky is a collection of generative art pieces stored entirely onchain.", "image": "data:image/SVG+xml;base64,',
-          "TODO: Build the SVG with the token ID as the seed",
+          "Build the SVG with the token ID as the seed",
           '"}'
         )
       )
@@ -174,13 +174,13 @@ Getting the quotes and commas correct when the json is broken apart like this is
 Test your function by writing a simple test to mint an NFT, then call and log the output of the `tokenURI` function. You should get something similar to:
 
 ```text
-string: data:application/json;base64,eyJuYW1lIjogIkxhbmQsIFNlYSwgYW5kIFNreSAjMSIsICJkZXNjcmlwdGlvbiI6ICJMYW5kLCBTZWEsIGFuZCBTa3kgaXMgYSBjb2xsZWN0aW9uIG9mIGdlbmVyYXRpdmUgYXJ0IHBpZWNlcyBzdG9yZWQgZW50aXJlbHkgb25jaGFpbi4iLCAiaW1hZ2UiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxUT0RPOiBCdWlsZCB0aGUgU1ZHIHdpdGggdGhlIHRva2VuIElEIGFzIHRoZSBzZWVkIn0=
+string: data:application/json;base64,eyJuYW1lIjogIkxhbmQsIFNlYSwgYW5kIFNreSAjMSIsICJkZXNjcmlwdGlvbiI6ICJMYW5kLCBTZWEsIGFuZCBTa3kgaXMgYSBjb2xsZWN0aW9uIG9mIGdlbmVyYXRpdmUgYXJ0IHBpZWNlcyBzdG9yZWQgZW50aXJlbHkgb25jaGFpbi4iLCAiaW1hZ2UiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxCdWlsZCB0aGUgU1ZHIHdpdGggdGhlIHRva2VuIElEIGFzIHRoZSBzZWVkIn0=
 ```
 
 To see if it worked, you'll need to use a manual method to decode the base64 data; everything after the comma:
 
 ```text
-eyJuYW1lIjogIkxhbmQsIFNlYSwgYW5kIFNreSAjMSIsICJkZXNjcmlwdGlvbiI6ICJMYW5kLCBTZWEsIGFuZCBTa3kgaXMgYSBjb2xsZWN0aW9uIG9mIGdlbmVyYXRpdmUgYXJ0IHBpZWNlcyBzdG9yZWQgZW50aXJlbHkgb25jaGFpbi4iLCAiaW1hZ2UiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxUT0RPOiBCdWlsZCB0aGUgU1ZHIHdpdGggdGhlIHRva2VuIElEIGFzIHRoZSBzZWVkIn0=
+eyJuYW1lIjogIkxhbmQsIFNlYSwgYW5kIFNreSAjMSIsICJkZXNjcmlwdGlvbiI6ICJMYW5kLCBTZWEsIGFuZCBTa3kgaXMgYSBjb2xsZWN0aW9uIG9mIGdlbmVyYXRpdmUgYXJ0IHBpZWNlcyBzdG9yZWQgZW50aXJlbHkgb25jaGFpbi4iLCAiaW1hZ2UiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxCdWlsZCB0aGUgU1ZHIHdpdGggdGhlIHRva2VuIElEIGFzIHRoZSBzZWVkIn0=
 ```
 
 You can use the terminal: `echo -n '<string to decode>' | base64 --decode`
@@ -188,7 +188,7 @@ You can use the terminal: `echo -n '<string to decode>' | base64 --decode`
 Do so, and you'll get:
 
 ```text
-{"name": "Land, Sea, and Sky #: 1", "description": "Land, Sea, and Sky is a collection of generative art pieces stored entirely onchain.", "image": "data:image/SVG+xml;base64,TODO: Build the SVG with the token ID as the seed"}
+{"name": "Land, Sea, and Sky #: 1", "description": "Land, Sea, and Sky is a collection of generative art pieces stored entirely onchain.", "image": "data:image/SVG+xml;base64,Build the SVG with the token ID as the seed"}
 ```
 
 ## Building the SVG
@@ -220,11 +220,11 @@ function render(uint _tokenId) public view returns (string memory) {
   return string(
     abi.encodePacked(
       "<SVG xmlns='http://www.w3.org/2000/SVG' viewBox='0 0 1024 1024'>",
-      // TODO: Add the clouds,
-      // TODO: Add the sun,
-      // TODO: Add the land,
-      // TODO: Add the sea,
-      // TODO: Add the background,
+      // Add the clouds,
+      // Add the sun,
+      // Add the land,
+      // Add the sea,
+      // Add the background,
       "</SVG>"
     )
   );
@@ -244,7 +244,7 @@ import "@openzeppelin/contracts/utils/Strings.sol";
 
 contract SeaRenderer {
   function render() public pure returns (string memory) {
-    return // TODO: Render the sea
+    return // Render the sea
   }
 }
 ```
@@ -480,7 +480,7 @@ string constant END = '</linearGradient> </defs> <path class="cls-sky-1" d="M102
 
 contract SkyRenderer {
   function render(uint _tokenId) public pure returns (string memory) {
-    return //TODO;
+    return // Implementation pending;
   }
 }
 ```
@@ -505,10 +505,10 @@ function render(uint _tokenId) public pure returns (string memory) {
   return string(
     abi.encodePacked(
       START,
-      // TODO stop 1,
-      // TODO stop 2,
-      // TODO stop 3,
-      // TODO stop 4,
+      // stop 1,
+      // stop 2,
+      // stop 3,
+      // stop 4,
       END
     )
   );
