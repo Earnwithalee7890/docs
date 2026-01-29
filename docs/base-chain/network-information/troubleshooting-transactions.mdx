@@ -98,6 +98,24 @@ To get the fastest possible confirmation, use a Flashblocks-aware RPC endpoint:
 
 These endpoints return transaction receipts as soon as a transaction is included in a Flashblock, rather than waiting for the full L2 block.
 
+## Common RPC Error Codes
+
+When interacting with the Base RPC, you may encounter standardized error codes. Understanding these can help you react programmatically in your application.
+
+| Code | Message | Meaning |
+|------|---------|---------|
+| `-32000` | `execution reverted` | The contract execution failed. Check the revert reason. |
+| `-32003` | `transaction rejected` | The transaction was rejected by the mempool (e.g., gas too low). |
+| `-32602` | `invalid params` | One or more parameters in your RPC call are malformed. |
+| `-32603` | `internal error` | An unexpected error occurred on the node. Retry after a short delay. |
+
+## Specialized Failures
+
+### Insufficient ETH for L1 + L2 Fee
+On Base, you must have enough ETH to cover both the L2 execution fee **and** the L1 data fee.
+
+**Solution**: Ensure your wallet has a small buffer of ETH (e.g., 0.001 ETH) beyond the estimated transaction fee to account for fluctuating L1 data costs.
+
 ## Debugging Tools
 
 - **[Basescan](https://basescan.org)**: View transaction status, logs, and revert reasons
