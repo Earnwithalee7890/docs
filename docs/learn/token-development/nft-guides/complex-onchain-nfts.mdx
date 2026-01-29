@@ -153,8 +153,8 @@ function tokenURI(uint _tokenId) public view override returns (string memory) {
         abi.encodePacked(
           '{"name": "Land, Sea, and Sky #: ',
           Strings.toString(_tokenId),
-          '", "description": "Land, Sea, and Sky is a collection of generative art pieces stored entirely onchain.", "image": "data:image/SVG+xml;base64,',
-          "TODO: Build the SVG with the token ID as the seed",
+          '", "description": "Land, Sea, and Sky is a collection of generative art pieces stored entirely onchain.", "image": "data:image/svg+xml;base64,',
+          Base64.encode(bytes(SVGRenderer.render(_tokenId))),
           '"}'
         )
       )
