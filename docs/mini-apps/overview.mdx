@@ -1,0 +1,37 @@
+---
+title: "Mini Apps Overview"
+description: "A comprehensive guide to Mini Apps on Base, covering core concepts, benefits, and architectural overview."
+---
+
+# Mini Apps Overview
+
+Mini Apps are supercharged web applications that live within the Base ecosystem, providing a seamless, integrated experience for users directly inside Farcaster clients like the Base app.
+
+## What are Mini Apps?
+
+Mini Apps allow developers to build rich, interactive experiences that benefit from deep integration with the Base protocol and ecosystem. Unlike traditional web apps, Mini Apps are designed to be "onchain native," with built-in features for identity, payments, and notifications.
+
+## Key Benefits
+
+- **Seamless Onboarding:** Leverages Basenames and automatic wallet connection for a frictionless user experience.
+- **Integrated Ecosystem:** Discovery through the Base app and Farcaster clients.
+- **Onchain Native:** Built-in support for gasless transactions and onchain identity resolution.
+- **Cross-Platform:** Works across mobile (Base app) and web interfaces.
+
+## Core Concepts
+
+### 1. The Manifest
+Every Mini App requires a `manifest.json` file that defines its identity, capabilities, and presentation within the ecosystem.
+
+### 2. Context & Navigation
+Mini Apps receive execution context (like the user's Basename and safe address) and interact with the host app for navigation and deep linking.
+
+### 3. Integrated Payments
+Use OnchainKit's commerce components to accept payments in ETH or USDC with minimal configuration.
+
+### 4. Notifications
+Reach your users directly with push notifications via Neynar or other supported providers.
+
+## Getting Started
+
+Ready to build? check out our [Create New Mini App](/mini-apps/quickstart/create-new-miniapp) guide or start with a [Template](/mini-apps/quickstart/template).
